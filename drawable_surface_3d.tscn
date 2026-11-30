@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvi6abyhfd36w"]
+
+[ext_resource type="Script" uid="uid://ck8b0x66ts34p" path="res://drawable_surface_3d.gd" id="1_11x5d"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_05okw"]
+
+[node name="DrawableSurface3D" type="Node3D"]
+script = ExtResource("1_11x5d")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_05okw")

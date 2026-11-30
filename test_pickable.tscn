@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://bwn2jt77csw12"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_dcyc3"]
+[ext_resource type="Script" uid="uid://dx3swqg2owe4p" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand.gd" id="2_irp6b"]
+[ext_resource type="Script" path="res://pencil.gd" id="3_irp6b"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dcyc3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_irp6b"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l4lri"]
+albedo_color = Color(0.710693, 0.566667, 0.258413, 1)
+
+[node name="PickableObject" instance=ExtResource("1_dcyc3")]
+gravity_scale = 0.0
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(0.11, 0, 0, 0, 0.11, 0, 0, 0, 0.11, 0, 0, 0)
+shape = SubResource("CylinderShape3D_dcyc3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="1"]
+transform = Transform3D(0.0282843, 0, 0.0282843, 0, 0.165, 0, -0.0282843, 0, 0.0282843, 0, 0, 0)
+mesh = SubResource("BoxMesh_irp6b")
+surface_material_override/0 = SubResource("StandardMaterial3D_l4lri")
+
+[node name="GrabPointLeft" type="Marker3D" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 0.580646, 0.814156, 0, -0.814156, 0.580646, 0.0158318, -0.0219854, -0.0885739)
+script = ExtResource("2_irp6b")
+metadata/_custom_type_script = "uid://dx3swqg2owe4p"
+
+[node name="GrabPointRight" type="Marker3D" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 0.580646, 0.814156, 0, -0.814156, 0.580646, -0.0168872, -0.0224762, -0.0889239)
+script = ExtResource("2_irp6b")
+hand = 1
+metadata/_custom_type_script = "uid://dx3swqg2owe4p"
+
+[node name="PencilFunction" type="Node3D" parent="." index="4"]
+script = ExtResource("3_irp6b")
+
+[node name="RayCast3D" type="RayCast3D" parent="PencilFunction" index="0"]
+target_position = Vector3(0, -0.29, 0)

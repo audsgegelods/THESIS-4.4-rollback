@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://bt3idj4gmajc5"]
+
+[ext_resource type="Script" uid="uid://bgbpjxxlqrp4" path="res://addons/ateneo-virtual-reality-escape/object-interaction-system/ois-receiver/ois_wipe_receiver.gd" id="1_j4vva"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ag0bx"]
+
+[node name="Test Receiver" type="Node3D"]
+
+[node name="OISWipeReceiver" type="Node3D" parent="."]
+script = ExtResource("1_j4vva")
+group = "hand"
+metadata/_custom_type_script = "uid://bgbpjxxlqrp4"
+
+[node name="Area3D" type="Area3D" parent="OISWipeReceiver"]
+collision_layer = 536870912
+collision_mask = 536870912
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OISWipeReceiver/Area3D"]
+shape = SubResource("BoxShape3D_ag0bx")
