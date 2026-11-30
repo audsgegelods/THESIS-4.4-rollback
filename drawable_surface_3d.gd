@@ -12,7 +12,7 @@ var bottomRightCorner: Vector3
 
 func _ready() -> void:
 	img = Image.create_empty(img_size.x, img_size.y, false, Image.FORMAT_RGBA8)
-	img.fill(Color.GREEN)
+	img.fill(Color.WHITE_SMOKE)
 	$Sprite3D.texture = ImageTexture.create_from_image(img)
 	
 	var collider_origin = self.global_position

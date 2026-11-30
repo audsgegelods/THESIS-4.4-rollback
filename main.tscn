@@ -24,7 +24,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_bnmxy")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32696, 0)
 
 [node name="DrawableSurface3D" parent="." instance=ExtResource("4_1bvp3")]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.00781167, -0.264419, -0.785974)
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.00781167, 0.178811, -0.785974)
 
 [node name="Pencil" parent="." instance=ExtResource("4_lquwl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.151847, -0.970792)

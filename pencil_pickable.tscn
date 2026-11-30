@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bfrlpbsqg5lqr" path="res://addons/godot-xr-tools/objects/pickable.gd" id="1_itgqx"]
 [ext_resource type="Script" uid="uid://dx3swqg2owe4p" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand.gd" id="2_0wt77"]
-[ext_resource type="Script" path="res://pencil.gd" id="3_71b7v"]
+[ext_resource type="Script" uid="uid://dnrp82bj413gf" path="res://pencil.gd" id="3_71b7v"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_itgqx"]
 

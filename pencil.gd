@@ -31,7 +31,7 @@ func _physics_process(delta) -> void:
 	
 	if raycast.is_colliding():
 		contact_drawable_surface.emit(raycast.get_collision_point())
-		#print(raycast.get_collision_point())
+		print(raycast.get_collision_point())
 	else:
 		pass
 
