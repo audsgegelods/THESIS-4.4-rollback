@@ -1,14 +1,23 @@
-[gd_scene load_steps=8 format=3 uid="uid://c2qlfeir5s32k"]
+[gd_scene load_steps=13 format=3 uid="uid://c2qlfeir5s32k"]
 
 [ext_resource type="Script" uid="uid://bk1gitc334tad" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://cidsj8eog4w72" path="res://xr_player.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://cvi6abyhfd36w" path="res://drawable_surface_3d.tscn" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://f266c8l1fup1" path="res://pencil_pickable.tscn" id="4_lquwl"]
-[ext_resource type="PackedScene" uid="uid://bwn2jt77csw12" path="res://test_pickable.tscn" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://bfrlpbsqg5lqr" path="res://addons/godot-xr-tools/objects/pickable.gd" id="5_272bh"]
+[ext_resource type="Script" uid="uid://dx3swqg2owe4p" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand.gd" id="6_5vw27"]
+[ext_resource type="Script" uid="uid://dnrp82bj413gf" path="res://pencil.gd" id="7_kek77"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ag0bx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bnmxy"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dcyc3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_irp6b"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l4lri"]
+albedo_color = Color(0.710693, 0.566667, 0.258413, 1)
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_0xm2m")
@@ -24,11 +33,46 @@ surface_material_override/0 = SubResource("StandardMaterial3D_bnmxy")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32696, 0)
 
 [node name="DrawableSurface3D" parent="." instance=ExtResource("4_1bvp3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00781167, -0.185289, -0.00869095)
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.225017, -0.185289, -0.362432)
+img_size = Vector2i(512, 680)
 
 [node name="Pencil" parent="." instance=ExtResource("4_lquwl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.151847, -0.970792)
 script = null
 
-[node name="PickableObject" parent="." instance=ExtResource("5_lquwl")]
-transform = Transform3D(1, 0, 0, 0, -0.0134038, -0.99991, 0, 0.99991, -0.0134038, -0.983991, 0, -0.674408)
+[node name="PickableObject" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.0134038, -0.99991, 0, 0.99991, -0.0134038, -0.983991, 0, 0.083723)
+collision_layer = 4
+collision_mask = 196615
+gravity_scale = 0.0
+freeze_mode = 1
+script = ExtResource("5_272bh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickableObject"]
+transform = Transform3D(0.11, 0, 0, 0, 0.11, 0, 0, 0, 0.11, 0, 0, 0)
+shape = SubResource("CylinderShape3D_dcyc3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PickableObject"]
+transform = Transform3D(0.0282843, 0, 0.0282843, 0, 0.165, 0, -0.0282843, 0, 0.0282843, 0, 0, 0)
+mesh = SubResource("BoxMesh_irp6b")
+surface_material_override/0 = SubResource("StandardMaterial3D_l4lri")
+
+[node name="GrabPointLeft" type="Marker3D" parent="PickableObject"]
+transform = Transform3D(1, 0, 0, 0, 0.580646, 0.814156, 0, -0.814156, 0.580646, 0.0158318, -0.0219854, -0.0885739)
+script = ExtResource("6_5vw27")
+metadata/_custom_type_script = "uid://dx3swqg2owe4p"
+
+[node name="GrabPointRight" type="Marker3D" parent="PickableObject"]
+transform = Transform3D(1, 0, 0, 0, 0.580646, 0.814156, 0, -0.814156, 0.580646, -0.0168872, -0.0224762, -0.0889239)
+script = ExtResource("6_5vw27")
+hand = 1
+metadata/_custom_type_script = "uid://dx3swqg2owe4p"
+
+[node name="PencilFunction" type="Node3D" parent="PickableObject"]
+script = ExtResource("7_kek77")
+
+[node name="RayCast3D" type="RayCast3D" parent="PickableObject/PencilFunction"]
+target_position = Vector3(0, -0.29, 0)
+
+[connection signal="contact_drawable_surface" from="PickableObject/PencilFunction" to="DrawableSurface3D" method="_on_pen_contact_drawable_surface"]
+[connection signal="contact_drawable_surface" from="PickableObject/PencilFunction" to="DrawableSurface3D" method="_on_pencil_function_contact_drawable_surface"]

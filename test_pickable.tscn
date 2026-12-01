@@ -11,7 +11,7 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l4lri"]
 albedo_color = Color(0.710693, 0.566667, 0.258413, 1)
 
-[node name="PickableObject" instance=ExtResource("1_dcyc3")]
+[node name="Pencil" instance=ExtResource("1_dcyc3")]
 gravity_scale = 0.0
 
 [node name="CollisionShape3D" parent="." index="0"]
