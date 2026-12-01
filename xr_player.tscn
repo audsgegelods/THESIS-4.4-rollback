@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://c6a5itpjmfnq0"]
+[gd_scene load_steps=10 format=3 uid="uid://cidsj8eog4w72"]
 
 [ext_resource type="PackedScene" uid="uid://njx823gyk04n" path="res://addons/godot-xr-tools/hands/scenes/highpoly/left_hand.tscn" id="1_trxbx"]
 [ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="2_bnxs6"]
@@ -15,6 +15,7 @@
 [node name="XR Player" type="Node3D"]
 
 [node name="XROrigin3D" type="XROrigin3D" parent="."]
+world_scale = 0.83
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
 

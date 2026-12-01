@@ -6,8 +6,10 @@
 
 [node name="DrawableSurface3D" type="Node3D"]
 script = ExtResource("1_11x5d")
+brush_size = 2.0
 
 [node name="Sprite3D" type="Sprite3D" parent="."]
+axis = 1
 
 [node name="StaticBody3D" type="StaticBody3D" parent="."]
 

@@ -35,6 +35,7 @@ func set_reference_corners(origin: Vector3, img_size: Vector2i, pxl_size: float)
 
 func _paint_tex(pos) -> void:	#TODO: add global via param
 	img.fill_rect(Rect2i(pos, Vector2i(1, 1)).grow(brush_size), paint_color)
+	print("painting")
 
 func flatten_pencil_contact_vector(pos: Vector3):
 	var flattened_vec = Vector2(pos.x, pos.z)
@@ -57,4 +58,4 @@ func _on_pen_contact_drawable_surface(pos: Vector3):
 	_paint_tex(flattened_local_pos)
 	$Sprite3D.texture.update(img)
 	
-	#print(flattened_local_pos)
+	print(flattened_local_pos)
