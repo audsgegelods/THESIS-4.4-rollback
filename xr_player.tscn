@@ -15,7 +15,6 @@
 [node name="XR Player" type="Node3D"]
 
 [node name="XROrigin3D" type="XROrigin3D" parent="."]
-world_scale = 0.83
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
 

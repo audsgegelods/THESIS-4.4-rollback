@@ -15,11 +15,12 @@ func _ready() -> void:
 	img.fill(Color.WHITE_SMOKE)
 	$Sprite3D.texture = ImageTexture.create_from_image(img)
 	
-	var collider_origin = self.global_position
+	var collider_origin = position
 	
 	set_sprite_collider(img_size, pxl_size)
 	set_reference_corners(collider_origin, img_size, pxl_size)
 	print($StaticBody3D.scale)
+	print(to_local(position))
 	print(topLeftCorner)
 	print(bottomRightCorner)
 
@@ -27,11 +28,14 @@ func _process(delta) -> void:
 	pass
 
 func set_sprite_collider(img_size: Vector2i, pxl_size: float):
-	$StaticBody3D.scale = Vector3(img_size.x * pxl_size, 0.3, img_size.y * pxl_size)
+	$StaticBody3D.scale = Vector3(img_size.x * pxl_size, 0.2, img_size.y * pxl_size)
 
-func set_reference_corners(origin: Vector3, img_size: Vector2i, pxl_size: float):	# Plane reference corners in world-space
-	topLeftCorner = origin + Vector3(-img_size.x * pxl_size / 2.0, origin.y, -img_size.y * pxl_size / 2.0)
-	bottomRightCorner = origin + Vector3(img_size.x * pxl_size / 2.0, origin.y, img_size.y * pxl_size / 2.0)
+func set_reference_corners(local_origin: Vector3, img_size: Vector2i, pxl_size: float):	# Plane reference corners in world-space
+	topLeftCorner = Vector3(-img_size.x * pxl_size / 2.0, to_local(position).y, -img_size.y * pxl_size / 2.0)
+	bottomRightCorner = Vector3(img_size.x * pxl_size / 2.0, to_local(position).y, img_size.y * pxl_size / 2.0)
+	
+	$TopLeft.position = topLeftCorner
+	$BottomRight.position = bottomRightCorner
 
 func _paint_tex(pos) -> void:	#TODO: add global via param
 	img.fill_rect(Rect2i(pos, Vector2i(1, 1)).grow(brush_size), paint_color)
