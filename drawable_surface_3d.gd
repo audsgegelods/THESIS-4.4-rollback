@@ -28,7 +28,7 @@ func _process(delta) -> void:
 	pass
 
 func set_sprite_collider(img_size: Vector2i, pxl_size: float):
-	$StaticBody3D.scale = Vector3(img_size.x * pxl_size, 0.2, img_size.y * pxl_size)
+	$StaticBody3D.scale = Vector3(img_size.x * pxl_size, 0.1, img_size.y * pxl_size)
 
 func set_reference_corners(local_origin: Vector3, img_size: Vector2i, pxl_size: float):	# Plane reference corners in world-space
 	topLeftCorner = Vector3(-img_size.x * pxl_size / 2.0, to_local(position).y, -img_size.y * pxl_size / 2.0)

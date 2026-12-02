@@ -2,6 +2,7 @@ class_name pencil extends Node3D
 
 signal contact_drawable_surface(pos: Vector3)
 @export var speed = 2
+@export var airbrush_mode := false
 @onready var raycast : RayCast3D = $RayCast3D
 
 #func _ready() -> void:
