@@ -1,6 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://cvi6abyhfd36w"]
+[gd_scene load_steps=10 format=3 uid="uid://cvi6abyhfd36w"]
 
 [ext_resource type="Script" uid="uid://ck8b0x66ts34p" path="res://drawable_surface_3d.gd" id="1_11x5d"]
+[ext_resource type="Script" uid="uid://cjbdr4dn7grk1" path="res://character_reader.gd" id="2_xjcl5"]
+[ext_resource type="Texture2D" uid="uid://vx537psd1n0d" path="res://kill_template.png" id="3_fhkv2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_05okw"]
 
@@ -23,6 +25,11 @@ brush_size = 2.0
 [node name="Sprite3D" type="Sprite3D" parent="."]
 pixel_size = 0.001
 axis = 1
+
+[node name="Symbol Recognizer" type="Node2D" parent="Sprite3D"]
+script = ExtResource("2_xjcl5")
+template = ExtResource("3_fhkv2")
+comparison_mode = 2
 
 [node name="StaticBody3D" type="StaticBody3D" parent="."]
 
